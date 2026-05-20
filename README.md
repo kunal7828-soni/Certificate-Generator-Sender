@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # CertifyFlow AI
 
 CertifyFlow AI is a production-ready, AI-Powered Certificate Generation and Email Sender software built with Java 17 and JavaFX.
@@ -58,3 +59,7 @@ Since the app uses JavaFX, the recommended way to bundle it is via the Maven Sha
    jpackage --type exe --input target/ --name CertifyFlowAI --main-jar certifyflow-ai-1.0-SNAPSHOT.jar --main-class com.certifyflow.AppLauncher --win-shortcut --win-menu
    ```
    This will generate `CertifyFlowAI-1.0.exe` which can be installed like any professional desktop application.
+=======
+# Certificate-Generator-Sender
+Certificate-Generator-Sender
+>>>>>>> 5c751920dc39a82e135dc6030b0f167f9e880ce8
