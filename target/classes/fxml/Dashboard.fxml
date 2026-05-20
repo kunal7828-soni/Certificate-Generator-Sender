@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ProgressBar?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.Pane?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.control.PasswordField?>
+<?import javafx.scene.control.TextArea?>
+
+<BorderPane xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.certifyflow.ui.DashboardController" stylesheets="@../css/style.css">
+    
+    <!-- Sidebar -->
+    <left>
+        <VBox styleClass="sidebar" prefWidth="250.0" spacing="10.0">
+            <Label text="Certificate Sender" styleClass="sidebar-title"/>
+            
+            <Button fx:id="btnTemplates" text="Templates" styleClass="sidebar-button, active" maxWidth="Infinity" onAction="#handleNavTemplates"/>
+            <Button fx:id="btnData" text="Excel Data" styleClass="sidebar-button" maxWidth="Infinity" onAction="#handleNavData"/>
+            <Button fx:id="btnEmailTemplate" text="Email Template" styleClass="sidebar-button" maxWidth="Infinity" onAction="#handleNavEmailTemplate"/>
+            <Button fx:id="btnSend" text="Generate &amp; Send" styleClass="sidebar-button" maxWidth="Infinity" onAction="#handleNavSend"/>
+            <Button fx:id="btnSettings" text="Settings" styleClass="sidebar-button" maxWidth="Infinity" onAction="#handleNavSettings"/>
+            
+            <VBox VBox.vgrow="ALWAYS" /> <!-- Spacer -->
+            
+        </VBox>
+    </left>
+    
+    <!-- Main Content Area -->
+    <center>
+        <BorderPane>
+            <center>
+                <StackPane fx:id="contentArea" styleClass="content-area">
+                    <!-- Default View -->
+                    <VBox fx:id="viewTemplates" spacing="20.0" styleClass="card">
+                <Label text="Template Manager" styleClass="card-title"/>
+                <VBox fx:id="dropZoneTemplate" styleClass="drop-zone" prefHeight="100.0" onDragOver="#handleDragOver" onDragDropped="#handleTemplateDrop">
+                    <Label text="Drag &amp; Drop Certificate Image Here" styleClass="drop-zone-text"/>
+                </VBox>
+                <Label fx:id="lblTemplateStatus" text="No template loaded." style="-fx-text-fill: #6b7280;"/>
+                <Label text="Draw boxes directly on the image below to map fields." style="-fx-font-style: italic; -fx-text-fill: #6b7280;"/>
+                <StackPane alignment="TOP_LEFT" style="-fx-border-color: #d1d5db; -fx-border-width: 1px;">
+                    <ImageView fx:id="templatePreview" fitWidth="600.0" preserveRatio="true"/>
+                    <Pane fx:id="drawingPane" onMousePressed="#handleMousePressed" onMouseDragged="#handleMouseDragged" onMouseReleased="#handleMouseReleased" />
+                </StackPane>
+                <HBox spacing="10.0" alignment="CENTER_LEFT">
+                    <Button text="Clear Placements" styleClass="secondary-button" onAction="#handleClearPlacements"/>
+                    <Label fx:id="lblPlacementsCount" text="0 mapped fields." style="-fx-text-fill: #10b981; -fx-font-weight: bold;"/>
+                </HBox>
+            </VBox>
+            
+            <VBox fx:id="viewData" spacing="20.0" styleClass="card" visible="false">
+                <Label text="Excel Data Import" styleClass="card-title"/>
+                <VBox fx:id="dropZoneExcel" styleClass="drop-zone" prefHeight="200.0" onDragOver="#handleDragOver" onDragDropped="#handleExcelDrop">
+                    <Label text="Drag &amp; Drop Excel (.xlsx) Here" styleClass="drop-zone-text"/>
+                </VBox>
+                <Label fx:id="lblExcelStatus" text="No file loaded." style="-fx-text-fill: #6b7280;"/>
+            </VBox>
+            
+            <VBox fx:id="viewEmailTemplate" spacing="20.0" styleClass="card" visible="false">
+                <Label text="Email Template" styleClass="card-title"/>
+                <Label text="Define the email subject and body. Use placeholders like [NAME] to inject data from Excel columns." wrapText="true" style="-fx-text-fill: #6b7280;"/>
+                <VBox spacing="10.0">
+                    <Label text="Subject:" style="-fx-font-weight: bold;"/>
+                    <TextField fx:id="txtEmailSubject" promptText="Your Certificate of Appreciation"/>
+                </VBox>
+                <VBox spacing="10.0" VBox.vgrow="ALWAYS">
+                    <Label text="Body:" style="-fx-font-weight: bold;"/>
+                    <TextArea fx:id="txtEmailBody" promptText="Hi [NAME],&#10;&#10;Please find your certificate attached.&#10;&#10;Best," VBox.vgrow="ALWAYS" prefRowCount="10" wrapText="true"/>
+                </VBox>
+            </VBox>
+            
+            <VBox fx:id="viewSend" spacing="20.0" styleClass="card" visible="false">
+                <Label text="Generate &amp; Send" styleClass="card-title"/>
+                <Label text="Review generated certificates before sending emails."/>
+                <HBox spacing="15.0" alignment="CENTER_LEFT">
+                    <Button text="1. Generate Previews" styleClass="primary-button" onAction="#handleGeneratePreviews"/>
+                    <Button fx:id="btnApproveSend" text="2. Approve &amp; Send Emails" style="-fx-background-color: #10b981; -fx-text-fill: white;" disable="true" onAction="#handleStartProcessing"/>
+                </HBox>
+                <ProgressBar fx:id="progressBar" prefWidth="600.0" progress="0.0"/>
+                <Label fx:id="lblProgressStatus" text="Ready." style="-fx-text-fill: #6b7280;"/>
+                <ImageView fx:id="finalPreview" fitWidth="600.0" preserveRatio="true" style="-fx-border-color: #d1d5db; -fx-border-width: 1px;"/>
+            </VBox>
+            
+            <VBox fx:id="viewSettings" spacing="20.0" styleClass="card" visible="false">
+                <Label text="Email Settings" styleClass="card-title"/>
+                <Label text="SMTP Configuration" style="-fx-font-weight: bold;"/>
+                <HBox spacing="10.0" alignment="CENTER_LEFT">
+                    <Label text="Host:" prefWidth="80.0"/>
+                    <TextField fx:id="txtSmtpHost" promptText="smtp.gmail.com" HBox.hgrow="ALWAYS"/>
+                </HBox>
+                <HBox spacing="10.0" alignment="CENTER_LEFT">
+                    <Label text="Port:" prefWidth="80.0"/>
+                    <TextField fx:id="txtSmtpPort" promptText="587" HBox.hgrow="ALWAYS"/>
+                </HBox>
+                <HBox spacing="10.0" alignment="CENTER_LEFT">
+                    <Label text="Username:" prefWidth="80.0"/>
+                    <TextField fx:id="txtSmtpUser" promptText="your_email@gmail.com" HBox.hgrow="ALWAYS"/>
+                </HBox>
+                <HBox spacing="10.0" alignment="CENTER_LEFT">
+                    <Label text="Password:" prefWidth="80.0"/>
+                    <PasswordField fx:id="txtSmtpPass" promptText="App Password" HBox.hgrow="ALWAYS"/>
+                </HBox>
+                <Button text="Save Settings" styleClass="primary-button" onAction="#handleSaveSettings"/>
+                <Label fx:id="lblSettingsStatus" text="" style="-fx-text-fill: #10b981;"/>
+            </VBox>
+            
+                </StackPane>
+            </center>
+            
+            <!-- Footer -->
+            <bottom>
+                <HBox alignment="CENTER" style="-fx-padding: 10px;">
+                    <Label text="Developed by Kunal &amp; Shiva" style="-fx-text-fill: #6b7280; -fx-font-size: 12px;"/>
+                </HBox>
+            </bottom>
+        </BorderPane>
+    </center>
+    
+</BorderPane>
